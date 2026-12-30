@@ -1095,9 +1095,7 @@
   </footer>
 <script>
     const WHATSAPP_NUMBER = '94741221958';
-    const FEEDBACK_STORAGE_KEY = 'luxweb_customer_feedback_v1';
-
-    const DEFAULT_FEEDBACKS = [];
+    const FEEDBACK_API_URL = 'https://script.google.com/macros/s/AKfycbzz7zil5uDWLUa6Uc0rqmAeKRdcd4JZ1KaJPj6pfYJUpJEfrI-XwI0oCjl0TvvBVc1fMg/exec';
 
     const TRANSLATIONS = {
       en: {
@@ -1449,8 +1447,9 @@
       window.open(url, '_blank', 'noopener,noreferrer');
     });
 
-    // Customer Feedback (localStorage)
+    // Customer Feedback (Live Google Sheets Backend)
     let selectedRating = 5;
+    let cachedFeedbacks = [];
     const starButtons = document.querySelectorAll('#starRating .star-btn');
     const feedbackForm = document.getElementById('feedbackForm');
     const feedbackList = document.getElementById('feedbackList');
@@ -1468,21 +1467,6 @@
       btn.addEventListener('click', () => setRating(Number(btn.dataset.value)));
     });
 
-    function loadFeedbacks() {
-  try {
-    const raw = localStorage.getItem(FEEDBACK_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-    function saveFeedbacks(items) {
-      localStorage.setItem(FEEDBACK_STORAGE_KEY, JSON.stringify(items));
-    }
-
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, '&amp;')
@@ -1492,50 +1476,81 @@
     }
 
     function renderFeedbacks() {
-  const dict = TRANSLATIONS[currentLang];
-  const items = loadFeedbacks();
-  if (!items.length) {
-    feedbackList.innerHTML = `<div class="feedback-card"><p class="feedback-text">${currentLang === 'si' ? 'තවම ප්‍රතිචාර ඇතුළත් කර නැත.' : 'No customer feedback yet.'}</p></div>`;
-    return;
-  }
-  feedbackList.innerHTML = items
-    .map((item) => {
-      const stars = '★'.repeat(item.rating) + '☆'.repeat(Math.max(0, 5 - item.rating));
-      return `
-        <article class="feedback-card">
-          <div class="feedback-head">
-            <span class="feedback-name">${escapeHtml(item.name)}</span>
-            <span class="feedback-stars" aria-label="${item.rating} out of 5 stars">${stars}</span>
-          </div>
-          <p class="feedback-text">${escapeHtml(item.comment)}</p>
-          <div class="feedback-meta">${dict.fb_pkg_label}: ${escapeHtml(item.pkg)} • ${escapeHtml(item.date)}</div>
-        </article>
-      `;
-    })
-    .join('');
-}
+      const dict = TRANSLATIONS[currentLang];
+      if (!cachedFeedbacks.length) {
+        feedbackList.innerHTML = `<div class="feedback-card"><p class="feedback-text">${currentLang === 'si' ? 'තවම ප්‍රතිචාර ඇතුළත් කර නැත.' : 'No customer feedback yet.'}</p></div>`;
+        return;
+      }
+      feedbackList.innerHTML = cachedFeedbacks
+        .map((item) => {
+          const rating = Math.min(5, Math.max(1, Number(item.rating) || 5));
+          const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+          return `
+            <article class="feedback-card">
+              <div class="feedback-head">
+                <span class="feedback-name">${escapeHtml(item.name)}</span>
+                <span class="feedback-stars" aria-label="${rating} out of 5 stars">${stars}</span>
+              </div>
+              <p class="feedback-text">${escapeHtml(item.comment)}</p>
+              <div class="feedback-meta">${dict.fb_pkg_label}: ${escapeHtml(item.pkg)} • ${escapeHtml(item.date)}</div>
+            </article>
+          `;
+        })
+        .join('');
+    }
 
-    feedbackForm.addEventListener('submit', (e) => {
+    async function fetchFeedbacks() {
+      if (!FEEDBACK_API_URL || FEEDBACK_API_URL === 'YOUR_APPS_SCRIPT_URL_HERE') {
+        renderFeedbacks();
+        return;
+      }
+      try {
+        feedbackList.innerHTML = `<div class="feedback-card"><p class="feedback-text">${currentLang === 'si' ? 'ප්‍රතිචාර load වෙමින් පවතී...' : 'Loading feedback...'}</p></div>`;
+        const res = await fetch(FEEDBACK_API_URL);
+        const data = await res.json();
+        cachedFeedbacks = Array.isArray(data) ? data : [];
+        renderFeedbacks();
+      } catch (err) {
+        feedbackList.innerHTML = `<div class="feedback-card"><p class="feedback-text">${currentLang === 'si' ? 'ප්‍රතිචාර load කරන්න බැරි වුණා.' : 'Could not load feedback.'}</p></div>`;
+      }
+    }
+
+    feedbackForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('fbName').value.trim();
       const pkg = document.getElementById('fbPackage').value;
       const comment = document.getElementById('fbComment').value.trim();
       if (!name || !comment) return;
 
-      const items = loadFeedbacks();
-      items.unshift({
+      const submitBtn = feedbackForm.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      feedbackStatus.textContent = currentLang === 'si' ? 'යවමින් පවතී...' : 'Submitting...';
+
+      const newItem = {
         name,
         pkg,
         rating: selectedRating,
         comment,
         date: new Date().toISOString().slice(0, 10)
-      });
-      saveFeedbacks(items);
-      renderFeedbacks();
+      };
 
-      feedbackForm.reset();
-      setRating(5);
-      feedbackStatus.textContent = TRANSLATIONS[currentLang].fb_saved;
+      try {
+        await fetch(FEEDBACK_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(newItem)
+        });
+
+        cachedFeedbacks.unshift(newItem);
+        renderFeedbacks();
+        feedbackForm.reset();
+        setRating(5);
+        feedbackStatus.textContent = TRANSLATIONS[currentLang].fb_saved;
+      } catch (err) {
+        feedbackStatus.textContent = currentLang === 'si' ? 'දෝෂයක්! නැවත උත්සාහ කරන්න.' : 'Error submitting feedback. Please try again.';
+      } finally {
+        submitBtn.disabled = false;
+      }
     });
 
     // Gallery lightbox
@@ -1570,6 +1585,7 @@
     });
 
     applyLanguage(currentLang);
+    fetchFeedbacks();
   </script>
 
 </body>
