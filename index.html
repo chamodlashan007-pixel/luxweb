@@ -4,7 +4,7 @@
   <meta name="google-site-verification" content="WE3Px-WvZ33cAEp12jspMWLwcS81oOgn7D-UK2tysqk" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LANKA STUDIO — Modern Landing Page</title>
+  <title>LUXWEB — Website Design Services</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -59,6 +59,9 @@
     }
 
     .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
       font-size: 1.35rem;
       font-weight: 800;
       letter-spacing: 1px;
@@ -67,9 +70,17 @@
       white-space: nowrap;
     }
 
+    .logo img {
+      width: 38px;
+      height: 38px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
     .nav-links {
       display: flex;
-      gap: 1.5rem;
+      gap: 1.35rem;
       list-style: none;
     }
 
@@ -187,10 +198,21 @@
       color: var(--accent);
     }
 
-    /* Hero */
+    /* Hero with large background logo */
     .hero {
-      padding: 5rem 0 4rem;
+      position: relative;
+      padding: 6.5rem 0 5.5rem;
       text-align: center;
+      overflow: hidden;
+      background:
+        linear-gradient(rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.88)),
+        url('luxweb.jpeg') center / cover no-repeat;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
     }
 
     .badge {
@@ -249,6 +271,12 @@
       gap: 1.5rem;
     }
 
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -257,6 +285,7 @@
       transition: transform 0.2s, border-color 0.2s;
       display: flex;
       flex-direction: column;
+      position: relative;
     }
 
     .card:hover {
@@ -265,8 +294,27 @@
     }
 
     .card h3 {
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.35rem;
       color: var(--accent);
+    }
+
+    .pkg-sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -12px;
+      right: 16px;
+      background: var(--accent);
+      color: #0f172a;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
     }
 
     .card p {
@@ -276,14 +324,14 @@
 
     /* Pricing */
     .price {
-      font-size: 1.85rem;
+      font-size: 1.75rem;
       font-weight: 800;
       margin: 0.5rem 0 1rem;
       color: var(--text);
     }
 
     .price span {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--muted);
       font-weight: 500;
     }
@@ -291,10 +339,10 @@
     .features {
       list-style: none;
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       margin-bottom: 1.5rem;
       display: grid;
-      gap: 0.5rem;
+      gap: 0.48rem;
     }
 
     .card.featured {
@@ -304,6 +352,56 @@
 
     .card .btn {
       margin-top: auto;
+      text-align: center;
+    }
+
+    /* Add-ons & Payment Info */
+    .addons-box {
+      margin-top: 2.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+    }
+
+    .addons-box h3 {
+      color: var(--accent);
+      margin-bottom: 1rem;
+      font-size: 1.25rem;
+    }
+
+    .addons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .addon-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.92rem;
+    }
+
+    .addon-item strong {
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .payment-note {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 0.9rem 1.15rem;
+      font-size: 0.95rem;
+      font-weight: 600;
       text-align: center;
     }
 
@@ -343,6 +441,89 @@
       background: linear-gradient(transparent, rgba(15, 23, 42, 0.92));
       font-size: 0.9rem;
       font-weight: 600;
+    }
+
+    /* Customer Feedback */
+    .feedback-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .star-rating {
+      display: inline-flex;
+      gap: 0.35rem;
+      font-size: 1.65rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .star-btn {
+      background: transparent;
+      border: none;
+      color: #475569;
+      font-size: 1.65rem;
+      cursor: pointer;
+      transition: transform 0.15s, color 0.15s;
+      line-height: 1;
+      padding: 0;
+    }
+
+    .star-btn.active,
+    .star-btn:hover {
+      color: var(--accent);
+      transform: scale(1.12);
+    }
+
+    .feedback-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .feedback-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem 1.5rem;
+    }
+
+    .feedback-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .feedback-name {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .feedback-stars {
+      color: var(--accent);
+      letter-spacing: 1px;
+      font-size: 0.95rem;
+    }
+
+    .feedback-text {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .feedback-meta {
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+
+    .feedback-status {
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--accent);
+      min-height: 1.2rem;
     }
 
     /* Lightbox */
@@ -544,7 +725,8 @@
 
     @media (max-width: 860px) {
       .contact-grid,
-      .form-row {
+      .form-row,
+      .feedback-layout {
         grid-template-columns: 1fr;
       }
     }
@@ -560,12 +742,16 @@
 
   <header id="top">
     <div class="container nav">
-      <a href="#top" class="logo">LANKA STUDIO</a>
+      <a href="#top" class="logo">
+        <img src="luxweb.jpeg" alt="LUXWEB Logo" />
+        <span>LUXWEB</span>
+      </a>
 
       <ul class="nav-links">
         <li><a href="#services" data-i18n="nav_services">Services</a></li>
         <li><a href="#pricing" data-i18n="nav_pricing">Pricing</a></li>
         <li><a href="#gallery" data-i18n="nav_gallery">Gallery</a></li>
+        <li><a href="#feedback" data-i18n="nav_feedback">Feedback</a></li>
         <li><a href="#location" data-i18n="nav_location">Location</a></li>
         <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
       </ul>
@@ -594,6 +780,7 @@
       <a href="#services" data-i18n="nav_services">Services</a>
       <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
       <a href="#gallery" data-i18n="nav_gallery">Gallery</a>
+      <a href="#feedback" data-i18n="nav_feedback">Feedback</a>
       <a href="#location" data-i18n="nav_location">Location</a>
       <a href="#contact" data-i18n="nav_contact">Contact</a>
       <a href="https://wa.me/94741221958" data-i18n="wa_chat">Chat on WhatsApp</a>
@@ -601,13 +788,15 @@
   </header>
 
   <main>
-    <section class="hero container">
-      <span class="badge" data-i18n="hero_badge">Trusted Local Business</span>
-      <h1 data-i18n="hero_title">Grow Your Brand With a Clean, Modern Website</h1>
-      <p data-i18n="hero_desc">Fast, mobile-friendly websites designed to turn local visitors into real customers via WhatsApp and calls.</p>
-      <div class="hero-actions">
-        <a href="#contact" class="btn" data-i18n="hero_cta">Request a Quote</a>
-        <a href="#pricing" class="btn btn-outline" data-i18n="hero_secondary">See Packages</a>
+    <section class="hero">
+      <div class="container hero-inner">
+        <span class="badge" data-i18n="hero_badge">LUXWEB • Website Design Services</span>
+        <h1 data-i18n="hero_title">Grow Your Brand With a Clean, Modern Website</h1>
+        <p data-i18n="hero_desc">Fast, mobile-friendly websites designed to turn local visitors into real customers via WhatsApp and calls.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn" data-i18n="hero_cta">Request a Quote</a>
+          <a href="#pricing" class="btn btn-outline" data-i18n="hero_secondary">See Packages</a>
+        </div>
       </div>
     </section>
 
@@ -634,39 +823,106 @@
 
     <section id="pricing" class="section container">
       <div class="section-title">
-        <h2 data-i18n="pricing_title">Packages</h2>
-        <p data-i18n="pricing_sub">Transparent starting rates for local businesses</p>
+        <h2 data-i18n="pricing_title">💻 LUXWEB — Website Design Packages</h2>
+        <p data-i18n="pricing_sub">Transparent pricing for small businesses, artists, and online shops</p>
       </div>
-      <div class="grid">
+
+      <div class="pricing-grid">
+        <!-- BASIC -->
         <div class="card">
-          <h3 data-i18n="pkg1_title">Starter</h3>
-          <div class="price">LKR 25,000 <span data-i18n="pkg_once">/ one-time</span></div>
+          <h3 data-i18n="pkg_basic_title">🌱 BASIC</h3>
+          <div class="pkg-sub" data-i18n="pkg_basic_sub">For small business / personal page</div>
+          <div class="price">Rs. 25,000</div>
           <ul class="features">
-            <li data-i18n="pkg1_f1">• Responsive 1-page landing site</li>
-            <li data-i18n="pkg1_f2">• Services &amp; WhatsApp button</li>
-            <li data-i18n="pkg1_f3">• Basic SEO &amp; speed setup</li>
+            <li data-i18n="pkg_basic_f1">• 1 Page Website</li>
+            <li data-i18n="pkg_basic_f2">• Mobile Friendly Design</li>
+            <li data-i18n="pkg_basic_f3">• WhatsApp Button</li>
+            <li data-i18n="pkg_basic_f4">• Contact Details</li>
+            <li data-i18n="pkg_basic_f5">• Photo Gallery (10 photos)</li>
+            <li data-i18n="pkg_basic_f6">• Delivery: 3-5 days</li>
           </ul>
-          <a href="#contact" class="btn btn-outline" data-plan="Starter (LKR 25,000)" data-i18n="pkg1_btn">Select Starter</a>
+          <a href="#contact" class="btn btn-outline" data-plan="BASIC (Rs. 25,000)" data-i18n="pkg_basic_btn">Select BASIC</a>
         </div>
+
+        <!-- STANDARD -->
         <div class="card featured">
-          <h3 data-i18n="pkg2_title">Growth</h3>
-          <div class="price">LKR 45,000 <span data-i18n="pkg_once">/ one-time</span></div>
+          <span class="popular-tag" data-i18n="most_popular">MOST POPULAR</span>
+          <h3 data-i18n="pkg_std_title">⭐ STANDARD</h3>
+          <div class="pkg-sub" data-i18n="pkg_std_sub">For artists, bands, salons, shops</div>
+          <div class="price">Rs. 50,000</div>
           <ul class="features">
-            <li data-i18n="pkg2_f1">• Everything in Starter</li>
-            <li data-i18n="pkg2_f2">• Photo gallery with lightbox</li>
-            <li data-i18n="pkg2_f3">• Google Map + inquiry form</li>
+            <li data-i18n="pkg_std_f1">• 5 Pages Website</li>
+            <li data-i18n="pkg_std_f2">• Mobile Friendly Design</li>
+            <li data-i18n="pkg_std_f3">• Photo Gallery (30 photos)</li>
+            <li data-i18n="pkg_std_f4">• Music / Video / Services Pages</li>
+            <li data-i18n="pkg_std_f5">• Booking / Contact Form</li>
+            <li data-i18n="pkg_std_f6">• Google Search Setup</li>
+            <li data-i18n="pkg_std_f7">• Social Media Links</li>
+            <li data-i18n="pkg_std_f8">• Delivery: 7-10 days</li>
           </ul>
-          <a href="#contact" class="btn" data-plan="Growth (LKR 45,000)" data-i18n="pkg2_btn">Select Growth</a>
+          <a href="#contact" class="btn" data-plan="STANDARD (Rs. 50,000)" data-i18n="pkg_std_btn">Select STANDARD</a>
         </div>
+
+        <!-- PREMIUM -->
         <div class="card">
-          <h3 data-i18n="pkg3_title">Care Plan</h3>
-          <div class="price">LKR 8,500 <span data-i18n="pkg_mo">/ month</span></div>
+          <h3 data-i18n="pkg_prem_title">👑 PREMIUM</h3>
+          <div class="pkg-sub" data-i18n="pkg_prem_sub">For large businesses</div>
+          <div class="price">Rs. 85,000</div>
           <ul class="features">
-            <li data-i18n="pkg3_f1">• Monthly photo &amp; price updates</li>
-            <li data-i18n="pkg3_f2">• Uptime &amp; backup checks</li>
-            <li data-i18n="pkg3_f3">• Priority WhatsApp support</li>
+            <li data-i18n="pkg_prem_f1">• 10 Pages Website</li>
+            <li data-i18n="pkg_prem_f2">• Premium Design</li>
+            <li data-i18n="pkg_prem_f3">• Photo Gallery (60 photos)</li>
+            <li data-i18n="pkg_prem_f4">• Booking System</li>
+            <li data-i18n="pkg_prem_f5">• Google Search + Maps Setup</li>
+            <li data-i18n="pkg_prem_f6">• 3 Languages (English / Sinhala / Arabic)</li>
+            <li data-i18n="pkg_prem_f7">• 1 Month Free Support</li>
+            <li data-i18n="pkg_prem_f8">• Delivery: 14 days</li>
           </ul>
-          <a href="#contact" class="btn btn-outline" data-plan="Care Plan (LKR 8,500/mo)" data-i18n="pkg3_btn">Select Care Plan</a>
+          <a href="#contact" class="btn btn-outline" data-plan="PREMIUM (Rs. 85,000)" data-i18n="pkg_prem_btn">Select PREMIUM</a>
+        </div>
+
+        <!-- E-COMMERCE -->
+        <div class="card">
+          <h3 data-i18n="pkg_ecom_title">🛒 E-COMMERCE</h3>
+          <div class="pkg-sub" data-i18n="pkg_ecom_sub">For online shops</div>
+          <div class="price"><span data-i18n="from_prefix">From </span>Rs. 120,000</div>
+          <ul class="features">
+            <li data-i18n="pkg_ecom_f1">• Product Pages</li>
+            <li data-i18n="pkg_ecom_f2">• Cart + Order via WhatsApp</li>
+            <li data-i18n="pkg_ecom_f3">• Payment Setup</li>
+            <li data-i18n="pkg_ecom_f4">• Delivery: 21 days</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline" data-plan="E-COMMERCE (From Rs. 120,000)" data-i18n="pkg_ecom_btn">Select E-COMMERCE</a>
+        </div>
+      </div>
+
+      <!-- ADD-ONS & PAYMENT -->
+      <div class="addons-box">
+        <h3 data-i18n="addons_title">➕ ADD-ONS</h3>
+        <div class="addons-grid">
+          <div class="addon-item">
+            <span data-i18n="addon_1">Google Business Setup</span>
+            <strong>Rs. 5,000</strong>
+          </div>
+          <div class="addon-item">
+            <span data-i18n="addon_2">Logo Design</span>
+            <strong>Rs. 5,000</strong>
+          </div>
+          <div class="addon-item">
+            <span data-i18n="addon_3">Extra Page</span>
+            <strong>Rs. 5,000</strong>
+          </div>
+          <div class="addon-item">
+            <span data-i18n="addon_4">Monthly Maintenance</span>
+            <strong data-i18n="addon_4_price">Rs. 5,000 / mo</strong>
+          </div>
+          <div class="addon-item">
+            <span data-i18n="addon_5">Domain + Hosting</span>
+            <strong data-i18n="addon_5_price">Paid separately</strong>
+          </div>
+        </div>
+        <div class="payment-note" data-i18n="payment_terms">
+          💰 Payment: 50% advance, 50% on delivery
         </div>
       </div>
     </section>
@@ -677,6 +933,10 @@
         <p data-i18n="gallery_sub">Click any photo to preview full size</p>
       </div>
       <div class="gallery-grid">
+        <div class="gallery-item" data-cap-key="gal_brand">
+          <img src="luxweb.jpeg" alt="LUXWEB official brand artwork" />
+          <div class="gallery-caption" data-i18n="gal_brand">LUXWEB Official</div>
+        </div>
         <div class="gallery-item" data-cap-key="gal1">
           <img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=1200&q=80" alt="Featured local storefront" />
           <div class="gallery-caption" data-i18n="gal1">Storefront &amp; Setup</div>
@@ -693,6 +953,54 @@
           <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80" alt="Team delivery workflow" />
           <div class="gallery-caption" data-i18n="gal4">Fast Delivery</div>
         </div>
+      </div>
+    </section>
+
+    <!-- CUSTOMER FEEDBACK -->
+    <section id="feedback" class="section container">
+      <div class="section-title">
+        <h2 data-i18n="fb_title">Customer Feedback</h2>
+        <p data-i18n="fb_sub">Leave a rating and review after working with LUXWEB</p>
+      </div>
+
+      <div class="feedback-layout">
+        <form class="form-card" id="feedbackForm">
+          <div class="field">
+            <label for="fbName" data-i18n="fb_lbl_name">Your Name</label>
+            <input id="fbName" type="text" required placeholder="Nimal Silva" data-i18n-ph="fb_ph_name" />
+          </div>
+
+          <div class="field">
+            <label for="fbPackage" data-i18n="fb_lbl_pkg">Package Used</label>
+            <select id="fbPackage">
+              <option value="BASIC" data-i18n="fb_opt_basic">BASIC</option>
+              <option value="STANDARD" selected data-i18n="fb_opt_std">STANDARD</option>
+              <option value="PREMIUM" data-i18n="fb_opt_prem">PREMIUM</option>
+              <option value="E-COMMERCE" data-i18n="fb_opt_ecom">E-COMMERCE</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label data-i18n="fb_lbl_rating">Rating</label>
+            <div class="star-rating" id="starRating" role="radiogroup" aria-label="Rating out of 5 stars">
+              <button type="button" class="star-btn active" data-value="1" aria-label="1 star">★</button>
+              <button type="button" class="star-btn active" data-value="2" aria-label="2 stars">★</button>
+              <button type="button" class="star-btn active" data-value="3" aria-label="3 stars">★</button>
+              <button type="button" class="star-btn active" data-value="4" aria-label="4 stars">★</button>
+              <button type="button" class="star-btn active" data-value="5" aria-label="5 stars">★</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fbComment" data-i18n="fb_lbl_comment">Your Feedback</label>
+            <textarea id="fbComment" rows="3" required placeholder="Share your experience with LUXWEB..." data-i18n-ph="fb_ph_comment"></textarea>
+          </div>
+
+          <button type="submit" class="btn" data-i18n="fb_submit">Submit Feedback</button>
+          <div class="feedback-status" id="feedbackStatus" aria-live="polite"></div>
+        </form>
+
+        <div class="feedback-list" id="feedbackList"></div>
       </div>
     </section>
 
@@ -743,14 +1051,15 @@
           <div class="field">
             <label for="clientPlan" data-i18n="lbl_plan">Package</label>
             <select id="clientPlan">
-              <option value="Starter (LKR 25,000)" data-i18n="opt_starter">Starter (LKR 25,000)</option>
-              <option value="Growth (LKR 45,000)" selected data-i18n="opt_growth">Growth (LKR 45,000)</option>
-              <option value="Care Plan (LKR 8,500/mo)" data-i18n="opt_care">Care Plan (LKR 8,500/mo)</option>
+              <option value="BASIC (Rs. 25,000)" data-i18n="opt_basic">BASIC (Rs. 25,000)</option>
+              <option value="STANDARD (Rs. 50,000)" selected data-i18n="opt_std">STANDARD (Rs. 50,000) — Most Popular</option>
+              <option value="PREMIUM (Rs. 85,000)" data-i18n="opt_prem">PREMIUM (Rs. 85,000)</option>
+              <option value="E-COMMERCE (From Rs. 120,000)" data-i18n="opt_ecom">E-COMMERCE (From Rs. 120,000)</option>
             </select>
           </div>
           <div class="field">
-            <label for="clientMessage" data-i18n="lbl_msg">Project Notes</label>
-            <textarea id="clientMessage" rows="3" placeholder="Business type, preferred colors, launch date..." data-i18n-ph="ph_msg"></textarea>
+            <label for="clientMessage" data-i18n="lbl_msg">Project Notes / Add-ons</label>
+            <textarea id="clientMessage" rows="3" placeholder="Business type, preferred colors, add-ons (Logo, Google Business, etc.)..." data-i18n-ph="ph_msg"></textarea>
           </div>
           <button type="submit" class="btn" data-i18n="form_submit">Send via WhatsApp</button>
         </form>
@@ -781,24 +1090,28 @@
 
   <footer>
     <div class="container">
-      <p data-i18n="footer">&copy; 2026 LANKA STUDIO. All rights reserved.</p>
+      <p data-i18n="footer">&copy; 2026 LUXWEB. All rights reserved.</p>
     </div>
   </footer>
-
-  <script>
+```[cite: 1]
+<script>
     const WHATSAPP_NUMBER = '94741221958';
+    const FEEDBACK_STORAGE_KEY = 'luxweb_customer_feedback_v1';
+
+    const DEFAULT_FEEDBACKS = [];
 
     const TRANSLATIONS = {
       en: {
         nav_services: 'Services',
         nav_pricing: 'Pricing',
         nav_gallery: 'Gallery',
+        nav_feedback: 'Feedback',
         nav_location: 'Location',
         nav_contact: 'Contact',
         wa_btn: 'WhatsApp Us',
         wa_chat: 'Chat on WhatsApp',
         float_wa: 'WhatsApp',
-        hero_badge: 'Trusted Local Business',
+        hero_badge: 'LUXWEB • Website Design Services',
         hero_title: 'Grow Your Brand With a Clean, Modern Website',
         hero_desc: 'Fast, mobile-friendly websites designed to turn local visitors into real customers via WhatsApp and calls.',
         hero_cta: 'Request a Quote',
@@ -811,31 +1124,79 @@
         srv2_desc: 'Cohesive colors, typography, and gallery layouts tailored to your storefront or service.',
         srv3_title: 'Maps & WhatsApp Funnel',
         srv3_desc: 'Direct click-to-chat inquiries and embedded Google Maps so customers find you easily.',
-        pricing_title: 'Packages',
-        pricing_sub: 'Transparent starting rates for local businesses',
-        pkg_once: '/ one-time',
-        pkg_mo: '/ month',
-        pkg1_title: 'Starter',
-        pkg1_f1: '• Responsive 1-page landing site',
-        pkg1_f2: '• Services & WhatsApp button',
-        pkg1_f3: '• Basic SEO & speed setup',
-        pkg1_btn: 'Select Starter',
-        pkg2_title: 'Growth',
-        pkg2_f1: '• Everything in Starter',
-        pkg2_f2: '• Photo gallery with lightbox',
-        pkg2_f3: '• Google Map + inquiry form',
-        pkg2_btn: 'Select Growth',
-        pkg3_title: 'Care Plan',
-        pkg3_f1: '• Monthly photo & price updates',
-        pkg3_f2: '• Uptime & backup checks',
-        pkg3_f3: '• Priority WhatsApp support',
-        pkg3_btn: 'Select Care Plan',
+        pricing_title: '💻 LUXWEB — Website Design Packages',
+        pricing_sub: 'Transparent pricing for small businesses, artists, and online shops',
+        most_popular: 'MOST POPULAR',
+        from_prefix: 'From ',
+        pkg_basic_title: '🌱 BASIC',
+        pkg_basic_sub: 'For small business / personal page',
+        pkg_basic_f1: '• 1 Page Website',
+        pkg_basic_f2: '• Mobile Friendly Design',
+        pkg_basic_f3: '• WhatsApp Button',
+        pkg_basic_f4: '• Contact Details',
+        pkg_basic_f5: '• Photo Gallery (10 photos)',
+        pkg_basic_f6: '• Delivery: 3-5 days',
+        pkg_basic_btn: 'Select BASIC',
+        pkg_std_title: '⭐ STANDARD',
+        pkg_std_sub: 'For artists, bands, salons, shops',
+        pkg_std_f1: '• 5 Pages Website',
+        pkg_std_f2: '• Mobile Friendly Design',
+        pkg_std_f3: '• Photo Gallery (30 photos)',
+        pkg_std_f4: '• Music / Video / Services Pages',
+        pkg_std_f5: '• Booking / Contact Form',
+        pkg_std_f6: '• Google Search Setup',
+        pkg_std_f7: '• Social Media Links',
+        pkg_std_f8: '• Delivery: 7-10 days',
+        pkg_std_btn: 'Select STANDARD',
+        pkg_prem_title: '👑 PREMIUM',
+        pkg_prem_sub: 'For large businesses',
+        pkg_prem_f1: '• 10 Pages Website',
+        pkg_prem_f2: '• Premium Design',
+        pkg_prem_f3: '• Photo Gallery (60 photos)',
+        pkg_prem_f4: '• Booking System',
+        pkg_prem_f5: '• Google Search + Maps Setup',
+        pkg_prem_f6: '• 3 Languages (English / Sinhala / Arabic)',
+        pkg_prem_f7: '• 1 Month Free Support',
+        pkg_prem_f8: '• Delivery: 14 days',
+        pkg_prem_btn: 'Select PREMIUM',
+        pkg_ecom_title: '🛒 E-COMMERCE',
+        pkg_ecom_sub: 'For online shops',
+        pkg_ecom_f1: '• Product Pages',
+        pkg_ecom_f2: '• Cart + Order via WhatsApp',
+        pkg_ecom_f3: '• Payment Setup',
+        pkg_ecom_f4: '• Delivery: 21 days',
+        pkg_ecom_btn: 'Select E-COMMERCE',
+        addons_title: '➕ ADD-ONS',
+        addon_1: 'Google Business Setup',
+        addon_2: 'Logo Design',
+        addon_3: 'Extra Page',
+        addon_4: 'Monthly Maintenance',
+        addon_4_price: 'Rs. 5,000 / mo',
+        addon_5: 'Domain + Hosting',
+        addon_5_price: 'Paid separately',
+        payment_terms: '💰 Payment: 50% advance, 50% on delivery',
         gallery_title: 'Photo Gallery',
         gallery_sub: 'Click any photo to preview full size',
+        gal_brand: 'LUXWEB Official',
         gal1: 'Storefront & Setup',
         gal2: 'Client Consultation',
         gal3: 'Campaign Showcase',
         gal4: 'Fast Delivery',
+        fb_title: 'Customer Feedback',
+        fb_sub: 'Leave a rating and review after working with LUXWEB',
+        fb_lbl_name: 'Your Name',
+        fb_ph_name: 'Nimal Silva',
+        fb_lbl_pkg: 'Package Used',
+        fb_opt_basic: 'BASIC',
+        fb_opt_std: 'STANDARD',
+        fb_opt_prem: 'PREMIUM',
+        fb_opt_ecom: 'E-COMMERCE',
+        fb_lbl_rating: 'Rating',
+        fb_lbl_comment: 'Your Feedback',
+        fb_ph_comment: 'Share your experience with LUXWEB...',
+        fb_submit: 'Submit Feedback',
+        fb_saved: 'Thank you! Your feedback has been posted.',
+        fb_pkg_label: 'Package',
         loc_title: 'Visit Us',
         loc_sub: 'Find our business in Moratuwa, Sri Lanka',
         loc_addr: 'Moratuwa, Western Province, Sri Lanka',
@@ -847,17 +1208,18 @@
         lbl_phone: 'Phone / WhatsApp',
         ph_phone: '077 123 4567',
         lbl_plan: 'Package',
-        opt_starter: 'Starter (LKR 25,000)',
-        opt_growth: 'Growth (LKR 45,000)',
-        opt_care: 'Care Plan (LKR 8,500/mo)',
-        lbl_msg: 'Project Notes',
-        ph_msg: 'Business type, preferred colors, launch date...',
+        opt_basic: 'BASIC (Rs. 25,000)',
+        opt_std: 'STANDARD (Rs. 50,000) — Most Popular',
+        opt_prem: 'PREMIUM (Rs. 85,000)',
+        opt_ecom: 'E-COMMERCE (From Rs. 120,000)',
+        lbl_msg: 'Project Notes / Add-ons',
+        ph_msg: 'Business type, preferred colors, add-ons (Logo, Google Business, etc.)...',
         form_submit: 'Send via WhatsApp',
         direct_title: 'Prefer Direct Chat?',
         direct_desc: 'Share your existing Facebook/Instagram page and we can draft a tailored preview before you commit.',
         close_btn: 'Close ✕',
-        footer: '© 2026 LANKA STUDIO. All rights reserved.',
-        wa_greeting: "Hi LANKA STUDIO, I'd like a quote:",
+        footer: '© 2026 LUXWEB. All rights reserved.',
+        wa_greeting: "Hi LUXWEB, I'd like a quote:",
         wa_name: 'Name',
         wa_phone: 'Phone',
         wa_plan: 'Package',
@@ -867,12 +1229,13 @@
         nav_services: 'සේවා',
         nav_pricing: 'පැකේජ',
         nav_gallery: 'ගැලරිය',
+        nav_feedback: 'ප්‍රතිචාර',
         nav_location: 'ස්ථානය',
         nav_contact: 'සම්බන්ධ වන්න',
         wa_btn: 'WhatsApp කරන්න',
         wa_chat: 'WhatsApp හරහා කතා කරන්න',
         float_wa: 'WhatsApp',
-        hero_badge: 'විශ්වාසදායී දේශීය ව්‍යාපාර',
+        hero_badge: 'LUXWEB • වෙබ් අඩවි නිර්මාණ සේවා',
         hero_title: 'නවීන වෙබ් අඩවියකින් ඔබේ ව්‍යාපාරය දියුණු කරන්න',
         hero_desc: 'WhatsApp සහ දුරකථන ඇමතුම් හරහා දේශීය පාරිභෝගිකයින් සැබෑ ගනුදෙනුකරුවන් බවට පත්කරන වේගවත් වෙබ් අඩවි.',
         hero_cta: 'මිල ගණන් විමසන්න',
@@ -885,31 +1248,79 @@
         srv2_desc: 'ඔබේ ව්‍යාපාරයට ගැළපෙන වර්ණ, අකුරු සහ gallery layouts.',
         srv3_title: 'Maps & WhatsApp Funnel',
         srv3_desc: 'එක් click එකකින් WhatsApp messages සහ Google Maps හරහා පහසු සම්බන්ධතා.',
-        pricing_title: 'පැකේජ',
-        pricing_sub: 'දේශීය ව්‍යාපාර සඳහා පැහැදිලි ආරම්භක ගාස්තු',
-        pkg_once: '/ එක් වරක්',
-        pkg_mo: '/ මසකට',
-        pkg1_title: 'Starter',
-        pkg1_f1: '• Mobile-friendly 1-page landing site',
-        pkg1_f2: '• සේවා විස්තර සහ WhatsApp button',
-        pkg1_f3: '• මූලික SEO සහ වේගවත් setup',
-        pkg1_btn: 'Starter තෝරන්න',
-        pkg2_title: 'Growth',
-        pkg2_f1: '• Starter හි සියලුම දේ',
-        pkg2_f2: '• Lightbox සහිත Photo gallery',
-        pkg2_f3: '• Google Map + inquiry form',
-        pkg2_btn: 'Growth තෝරන්න',
-        pkg3_title: 'Care Plan',
-        pkg3_f1: '• මාසික photo සහ මිල යාවත්කාලීන',
-        pkg3_f2: '• Uptime සහ backup පරීක්ෂාව',
-        pkg3_f3: '• ප්‍රමුඛ WhatsApp සහාය',
-        pkg3_btn: 'Care Plan තෝරන්න',
+        pricing_title: '💻 LUXWEB — වෙබ් අඩවි පැකේජ',
+        pricing_sub: 'කුඩා ව්‍යාපාර, කලාකරුවන් සහ online shops සඳහා පැහැදිලි මිල ගණන්',
+        most_popular: 'වැඩිපුරම තෝරන',
+        from_prefix: 'රු. 120,000 සිට',
+        pkg_basic_title: '🌱 BASIC',
+        pkg_basic_sub: 'කුඩා ව්‍යාපාර / personal page එකට',
+        pkg_basic_f1: '• පිටු 1ක වෙබ් අඩවියක්',
+        pkg_basic_f2: '• Mobile Friendly Design',
+        pkg_basic_f3: '• WhatsApp Button',
+        pkg_basic_f4: '• Contact Details',
+        pkg_basic_f5: '• Photo Gallery (ඡායාරූප 10)',
+        pkg_basic_f6: '• Delivery: දින 3-5',
+        pkg_basic_btn: 'BASIC තෝරන්න',
+        pkg_std_title: '⭐ STANDARD',
+        pkg_std_sub: 'Artists, bands, salons, shops වලට',
+        pkg_std_f1: '• පිටු 5ක වෙබ් අඩවියක්',
+        pkg_std_f2: '• Mobile Friendly Design',
+        pkg_std_f3: '• Photo Gallery (ඡායාරූප 30)',
+        pkg_std_f4: '• Music / Video / Services Pages',
+        pkg_std_f5: '• Booking / Contact Form',
+        pkg_std_f6: '• Google Search Setup',
+        pkg_std_f7: '• Social Media Links',
+        pkg_std_f8: '• Delivery: දින 7-10',
+        pkg_std_btn: 'STANDARD තෝරන්න',
+        pkg_prem_title: '👑 PREMIUM',
+        pkg_prem_sub: 'ලොකු ව්‍යාපාර වලට',
+        pkg_prem_f1: '• පිටු 10ක වෙබ් අඩවියක්',
+        pkg_prem_f2: '• Premium Design',
+        pkg_prem_f3: '• Photo Gallery (ඡායාරූප 60)',
+        pkg_prem_f4: '• Booking System',
+        pkg_prem_f5: '• Google Search + Maps Setup',
+        pkg_prem_f6: '• භාෂා 3 (English / සිංහල / Arabic)',
+        pkg_prem_f7: '• මාස 1ක් නොමිලේ සහාය',
+        pkg_prem_f8: '• Delivery: දින 14',
+        pkg_prem_btn: 'PREMIUM තෝරන්න',
+        pkg_ecom_title: '🛒 E-COMMERCE',
+        pkg_ecom_sub: 'Online shop එකට',
+        pkg_ecom_f1: '• Product Pages',
+        pkg_ecom_f2: '• Cart + Order via WhatsApp',
+        pkg_ecom_f3: '• Payment Setup',
+        pkg_ecom_f4: '• Delivery: දින 21',
+        pkg_ecom_btn: 'E-COMMERCE තෝරන්න',
+        addons_title: '➕ අමතර සේවා (ADD-ONS)',
+        addon_1: 'Google Business Setup',
+        addon_2: 'Logo Design',
+        addon_3: 'Extra Page එකක්',
+        addon_4: 'Monthly Maintenance',
+        addon_4_price: 'Rs. 5,000 / මසකට',
+        addon_5: 'Domain + Hosting',
+        addon_5_price: 'වෙනම ගෙවන්න ඕන',
+        payment_terms: '💰 ගෙවීම්: 50% advance, 50% delivery එකේදී',
         gallery_title: 'ඡායාරූප ගැලරිය',
         gallery_sub: 'විශාලව බැලීමට ඕනෑම ඡායාරූපයක් click කරන්න',
+        gal_brand: 'LUXWEB නිල ඡායාරූපය',
         gal1: 'වෙළඳසැල සහ සැකසුම්',
         gal2: 'පාරිභෝගික උපදේශන',
         gal3: 'ප්‍රචාරණ ඉදිරිපත් කිරීම්',
         gal4: 'වේගවත් භාරදීම',
+        fb_title: 'පාරිභෝගික ප්‍රතිචාර',
+        fb_sub: 'LUXWEB සේවාවෙන් පසු ඔබේ rating එක සහ අදහස් එක් කරන්න',
+        fb_lbl_name: 'ඔබේ නම',
+        fb_ph_name: 'නිමල් සිල්වා',
+        fb_lbl_pkg: 'තෝරාගත් පැකේජය',
+        fb_opt_basic: 'BASIC',
+        fb_opt_std: 'STANDARD',
+        fb_opt_prem: 'PREMIUM',
+        fb_opt_ecom: 'E-COMMERCE',
+        fb_lbl_rating: 'ඇගයීම (Rating)',
+        fb_lbl_comment: 'ඔබේ ප්‍රතිචාරය',
+        fb_ph_comment: 'LUXWEB සමඟ ඔබේ අත්දැකීම ලියන්න...',
+        fb_submit: 'ප්‍රතිචාරය එවන්න',
+        fb_saved: 'ස්තූතියි! ඔබේ ප්‍රතිචාරය සාර්ථකව එක් කෙරුණා.',
+        fb_pkg_label: 'පැකේජය',
         loc_title: 'අපව හමුවන්න',
         loc_sub: 'මොරටුව, ශ්‍රී ලංකාවේ අපගේ ස්ථානය',
         loc_addr: 'මොරටුව, බස්නාහිර පළාත, ශ්‍රී ලංකාව',
@@ -921,17 +1332,18 @@
         lbl_phone: 'දුරකථන / WhatsApp',
         ph_phone: '077 123 4567',
         lbl_plan: 'පැකේජය',
-        opt_starter: 'Starter (රු. 25,000)',
-        opt_growth: 'Growth (රු. 45,000)',
-        opt_care: 'Care Plan (රු. 8,500/මස)',
-        lbl_msg: 'ව්‍යාපෘති සටහන්',
-        ph_msg: 'ව්‍යාපාර වර්ගය, කැමති වර්ණ, ආරම්භක දිනය...',
+        opt_basic: 'BASIC (Rs. 25,000)',
+        opt_std: 'STANDARD (Rs. 50,000) — වැඩිපුරම තෝරන',
+        opt_prem: 'PREMIUM (Rs. 85,000)',
+        opt_ecom: 'E-COMMERCE (Rs. 120,000 සිට)',
+        lbl_msg: 'ව්‍යාපෘති සටහන් / Add-ons',
+        ph_msg: 'ව්‍යාපාර වර්ගය, කැමති වර්ණ, Add-ons (Logo, Google Business වගේ)...',
         form_submit: 'WhatsApp හරහා යවන්න',
         direct_title: 'කෙලින්ම කතා කරන්න කැමතිද?',
         direct_desc: 'ඔබේ දැනට තියෙන Facebook/Instagram පිටුව එවන්න; තීරණයකට කලින් preview එකක් සකස් කරන්නම්.',
         close_btn: 'වසන්න ✕',
-        footer: '© 2026 LANKA STUDIO. සියලුම හිමිකම් ඇවිරිණි.',
-        wa_greeting: 'ආයුබෝවන් LANKA STUDIO, මට quote එකක් අවශ්‍යයි:',
+        footer: '© 2026 LUXWEB. සියලුම හිමිකම් ඇවිරිණි.',
+        wa_greeting: 'ආයුබෝවන් LUXWEB, මට quote එකක් අවශ්‍යයි:',
         wa_name: 'නම',
         wa_phone: 'දුරකථන',
         wa_plan: 'පැකේජය',
@@ -939,7 +1351,7 @@
       }
     };
 
-    const STORAGE_KEY = 'lanka_studio_lang';
+    const STORAGE_KEY = 'luxweb_lang';
     let currentLang = localStorage.getItem(STORAGE_KEY) || 'en';
 
     const langButtons = document.querySelectorAll('.lang-btn');
@@ -961,6 +1373,15 @@
         }
       });
 
+      const ecomPriceEl = document.querySelector('[data-i18n="from_prefix"]')?.parentElement;
+      if (ecomPriceEl) {
+        if (currentLang === 'si') {
+          ecomPriceEl.innerHTML = 'Rs. 120,000 <span data-i18n="from_prefix">සිට</span>';
+        } else {
+          ecomPriceEl.innerHTML = '<span data-i18n="from_prefix">From </span>Rs. 120,000';
+        }
+      }
+
       document.querySelectorAll('[data-i18n-ph]').forEach((el) => {
         const key = el.getAttribute('data-i18n-ph');
         if (dict[key] !== undefined) {
@@ -975,6 +1396,8 @@
       if (lightbox.classList.contains('open') && lightbox.dataset.capKey) {
         lightboxCaption.textContent = dict[lightbox.dataset.capKey] || '';
       }
+
+      renderFeedbacks();
     }
 
     langButtons.forEach((btn) => {
@@ -1025,6 +1448,95 @@
 
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
       window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    // Customer Feedback (localStorage)
+    let selectedRating = 5;
+    const starButtons = document.querySelectorAll('#starRating .star-btn');
+    const feedbackForm = document.getElementById('feedbackForm');
+    const feedbackList = document.getElementById('feedbackList');
+    const feedbackStatus = document.getElementById('feedbackStatus');
+
+    function setRating(val) {
+      selectedRating = val;
+      starButtons.forEach((btn) => {
+        const btnVal = Number(btn.dataset.value);
+        btn.classList.toggle('active', btnVal <= selectedRating);
+      });
+    }
+
+    starButtons.forEach((btn) => {
+      btn.addEventListener('click', () => setRating(Number(btn.dataset.value)));
+    });
+
+    function loadFeedbacks() {
+  try {
+    const raw = localStorage.getItem(FEEDBACK_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+    function saveFeedbacks(items) {
+      localStorage.setItem(FEEDBACK_STORAGE_KEY, JSON.stringify(items));
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderFeedbacks() {
+  const dict = TRANSLATIONS[currentLang];
+  const items = loadFeedbacks();
+  if (!items.length) {
+    feedbackList.innerHTML = `<div class="feedback-card"><p class="feedback-text">${currentLang === 'si' ? 'තවම ප්‍රතිචාර ඇතුළත් කර නැත.' : 'No customer feedback yet.'}</p></div>`;
+    return;
+  }
+  feedbackList.innerHTML = items
+    .map((item) => {
+      const stars = '★'.repeat(item.rating) + '☆'.repeat(Math.max(0, 5 - item.rating));
+      return `
+        <article class="feedback-card">
+          <div class="feedback-head">
+            <span class="feedback-name">${escapeHtml(item.name)}</span>
+            <span class="feedback-stars" aria-label="${item.rating} out of 5 stars">${stars}</span>
+          </div>
+          <p class="feedback-text">${escapeHtml(item.comment)}</p>
+          <div class="feedback-meta">${dict.fb_pkg_label}: ${escapeHtml(item.pkg)} • ${escapeHtml(item.date)}</div>
+        </article>
+      `;
+    })
+    .join('');
+}
+
+    feedbackForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('fbName').value.trim();
+      const pkg = document.getElementById('fbPackage').value;
+      const comment = document.getElementById('fbComment').value.trim();
+      if (!name || !comment) return;
+
+      const items = loadFeedbacks();
+      items.unshift({
+        name,
+        pkg,
+        rating: selectedRating,
+        comment,
+        date: new Date().toISOString().slice(0, 10)
+      });
+      saveFeedbacks(items);
+      renderFeedbacks();
+
+      feedbackForm.reset();
+      setRating(5);
+      feedbackStatus.textContent = TRANSLATIONS[currentLang].fb_saved;
     });
 
     // Gallery lightbox
